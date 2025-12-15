@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-wrapper">
+    <main class="form-box">
+
+        <header>
+            <h1>User Registration</h1>
+        </header>
+
+        <form id="registrationForm">
+
+            <label>
+                Full Name
+                <input type="text" required minlength="3">
+            </label>
+
+            <label>
+                Email Address
+                <input type="email" required>
+            </label>
+
+            <!-- PASSWORD FIELD WITH INSTRUCTION BELOW -->
+            <label>
+                Password
+                <input type="password" id="password" required minlength="8"
+                       pattern="^(?=.*[0-9])(?=.*[\W_]).{8,}$">
+            </label>
+            <span class="password-instructions">
+                At least 8 characters, 1 number, 1 special character
+            </span>
+
+            <label>
+                Confirm Password
+                <input type="password" id="confirmPassword" required>
+            </label>
+
+            <label>Gender</label>
+            <div class="gender-group">
+                <input type="radio" name="gender" required> Male
+                <input type="radio" name="gender"> Female
+                <input type="radio" name="gender"> Other
+            </div>
+
+            <label>
+                Date of Birth
+                <input type="date" id="dob" required>
+            </label>
+
+            <label>
+                Country
+                <select required>
+                    <option value="">-- Select Country --</option>
+                    <option>Philippines</option>
+                    <option>United States</option>
+                    <option>Japan</option>
+                    <option>Australia</option>
+                </select>
+            </label>
+
+            <!-- TERMS CHECKBOX -->
+            <div class="terms">
+                <label class="terms-label">
+                    <input type="checkbox" class="terms-checkbox" required>
+                    <span>
+                        I agree to the 
+                        <a href="terms.html" target="_blank">Terms & Conditions</a>
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <footer>
+            &copy; 2025 Registration System
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const dob = new Date(document.getElementById("dob").value);
+        const today = new Date();
+        const age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            e.preventDefault();
+            return;
+        }
+
+        if (age < 18 || (age === 18 && m < 0)) {
+            alert("You must be at least 18 years old.");
+            e.preventDefault();
+        }
+    });
+</script>
+
+</body>
+</html>
